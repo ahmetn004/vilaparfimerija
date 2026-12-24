@@ -1,104 +1,118 @@
 :root {
-  --bg: #fff3ee;
-  --ink: #4a2342;
-  --muted: #7d5a74;
-  --pink: #e0567a;
-  --peach: #ffb59c;
-  --blush: #ffc9de;
-  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
-  --body: "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --paper: #fff4f9;
+  --sign: #dea9cc;
+  --logo: #d6458e;
+  --action: #bf2f78;
+  --action-dark: #a02362;
+  --ink: #43203a;
+  --muted: #704a64;
+  --space: clamp(1.25rem, 4.2vw, 4.5rem);
+  --out: cubic-bezier(.2, .8, .2, 1);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html, body, #root { min-height: 100%; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
-  font-family: var(--body);
+  font-family: "Figtree Variable", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
+
+/* Telefon: logo, fotografija, tekst */
 .page {
-  position: relative;
-  isolation: isolate;
+  min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  padding: clamp(1.25rem, 3.8vw, 4.5rem);
   overflow: hidden;
-  background:
-    radial-gradient(60vmax 45vmax at 100% 0%, var(--blush), transparent 62%),
-    radial-gradient(55vmax 40vmax at 0% 100%, var(--peach), transparent 62%),
-    var(--bg);
+  overflow: clip;
+  display: grid;
+  grid-template: "top" auto "photo" auto "copy" 1fr "footer" auto / minmax(0, 1fr);
 }
-.art {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(255,243,238,.97) 0%, rgba(255,243,238,.92) 34%, rgba(255,243,238,.55) 58%, rgba(255,243,238,0) 80%),
-    url("/radnja.webp") no-repeat right center / cover;
+.top {
+  grid-area: top;
+  padding: calc(1rem + env(safe-area-inset-top)) var(--space) 1rem;
 }
-.brand {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: clamp(1.5rem, 1.1rem + 1vw, 2.4rem);
-  letter-spacing: -0.02em;
-  color: var(--pink);
+.logo { display: block; width: 7.25rem; height: auto; color: var(--logo); }
+.photo { grid-area: photo; display: block; background: var(--sign); }
+.photo img {
+  display: block;
+  width: 100%;
+  height: clamp(13rem, 44vh, 32rem);
+  height: clamp(13rem, 44svh, 32rem);
+  object-fit: cover;
+  object-position: 50% 0%;
 }
 .copy {
-  align-self: center;
-  max-width: min(52rem, 100%);
-  display: grid;
-  gap: clamp(1.25rem, 2.4vw, 2.25rem);
-  justify-items: start;
+  grid-area: copy;
+  padding: clamp(1.5rem, 4svh, 2.5rem) var(--space) 1.5rem;
 }
-.title {
-  font-family: var(--display);
+h1 {
+  font-family: "Bricolage Grotesque Variable", system-ui, sans-serif;
   font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: .95;
-  font-size: clamp(3rem, 10.5vw, 9.5rem);
-  overflow-wrap: anywhere;
+  font-size: clamp(2.4rem, 11.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -.03em;
+  text-wrap: balance;
 }
-.title span { display: block; }
-.accent { color: var(--pink); }
-.context {
-  font-size: clamp(1.125rem, 1.4vw, 1.5rem);
+.copy p {
+  margin-top: 1rem;
+  max-width: 36ch;
+  font-size: 1.0625rem;
   line-height: 1.5;
-  max-inline-size: 34ch;
   color: var(--muted);
+  text-wrap: balance;
 }
 .button {
-  display: inline-block;
-  padding: .95em 1.7em;
-  border-radius: 999px;
-  background: var(--pink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  margin-top: 1.5rem;
+  min-height: 3.375rem;
+  padding: .75rem 1rem;
+  border-radius: .875rem;
+  background: var(--action);
   color: #fff;
-  font-weight: 700;
-  font-size: clamp(1rem, .95rem + .27vw, 1.25rem);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  white-space: nowrap;
   text-decoration: none;
-  box-shadow: 0 10px 24px rgba(224, 86, 122, .32);
-  transition: transform .2s cubic-bezier(.23,1,.32,1), background .2s;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
-.button:hover { background: #c93f64; transform: translateY(-2px); }
-.button:active { transform: scale(.97); }
+.button svg { flex: none; width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }
+.button .dot { fill: currentColor; stroke: none; }
+.button:active { background: var(--action-dark); }
 .button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.footer { font-size: .85rem; color: var(--muted); }
+.footer {
+  grid-area: footer;
+  padding: 0 var(--space) calc(1.25rem + env(safe-area-inset-bottom));
+  font-size: .875rem;
+  color: var(--muted);
+}
 
-@media (max-width: 860px) {
-  .art {
-    background:
-      linear-gradient(180deg, rgba(255,243,238,.97) 0%, rgba(255,243,238,.9) 45%, rgba(255,243,238,.35) 80%, rgba(255,243,238,.1) 100%),
-      url("/radnja.webp") no-repeat 70% bottom / cover;
-  }
-  .copy { align-self: start; padding-top: 2rem; }
-  .button { width: 100%; text-align: center; }
+/* Računar i položen telefon: tekst levo, fotografija desno */
+@media (min-width: 900px), (min-width: 560px) and (orientation: landscape) {
+  .page { grid-template: "top photo" auto "copy photo" 1fr "footer photo" auto / minmax(0, 1fr) minmax(0, 44%); }
+  .top { padding: clamp(1.25rem, 5svh, 3.5rem) var(--space) 0 calc(var(--space) + env(safe-area-inset-left)); }
+  .logo { width: clamp(7rem, 13vw, 14rem); }
+  .photo { position: relative; }
+  .photo img { position: absolute; inset: 0; height: 100%; }
+  .copy { align-self: center; padding: 1.25rem var(--space) 1.25rem calc(var(--space) + env(safe-area-inset-left)); }
+  h1 { font-size: clamp(2.25rem, 6.9vw, 8.5rem); line-height: .95; }
+  .copy p { font-size: clamp(1rem, 1.45vw, 1.5rem); margin-top: clamp(.75rem, 2.4svh, 1.75rem); }
+  .button { display: inline-flex; padding-inline: 1.5rem; margin-top: clamp(1rem, 4svh, 2.5rem); }
+  .footer { padding: 0 var(--space) clamp(1rem, 4svh, 2.5rem) calc(var(--space) + env(safe-area-inset-left)); }
+}
+
+@media (hover: hover) {
+  .button:hover { background: var(--action-dark); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .title span, .context, .button { animation: rise .9s cubic-bezier(.23,1,.32,1) both; }
-  .title .accent { animation-delay: .12s; }
-  .context { animation-delay: .25s; }
-  .button { animation-delay: .35s; }
-  .art { animation: fade 1.4s ease both; }
+  .button { transition: background .2s, transform .2s var(--out); }
+  .button:active { transform: scale(.98); }
+  .top, .copy > *, .footer { transition: opacity .6s var(--out), transform .7s var(--out); }
+  .copy > :nth-child(2) { transition-delay: .08s; }
+  .copy > .button { transition: opacity .6s .16s var(--out), transform .7s .16s var(--out), background .2s; }
+  html:not(.loading) .copy > .button:active { transition-duration: .15s; transition-delay: 0s; }
+  .loading :is(.top, .copy > *, .footer) { opacity: 0; transform: translateY(1.5rem); }
 }
-@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes fade { from { opacity: 0; transform: scale(.97); } }

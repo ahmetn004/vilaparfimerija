@@ -1,14 +1,75 @@
 <!doctype html>
-<html lang="sr">
+<html lang="sr-Latn">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vila Parfimerija — Uskoro</title>
-    <meta name="description" content="Vila Parfimerija — naš web sajt je u izradi. Uskoro stižemo." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Vila Parfimerija, Sjenica | Sajt je u izradi</title>
+    <meta name="description" content="Vila, parfimerija u Sjenici: parfemi, kozmetika i pokloni. Sajt je u izradi, a do tada nas pratite na Instagramu." />
+    <meta name="theme-color" content="#dea9cc" />
+    <link rel="canonical" href="https://www.vilaparfimerija.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="image" href="/radnja-tabla.avif" type="image/avif" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://www.vilaparfimerija.com/" />
+    <meta property="og:title" content="Vila Parfimerija, Sjenica" />
+    <meta property="og:description" content="Sajt je u izradi. Do tada nas pratite na Instagramu." />
+    <meta property="og:image" content="https://www.vilaparfimerija.com/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Preloader je ovde, a ne u Reactu, da bi se video pre nego što se JS učita. -->
+    <style>
+      html { background: #fff4f9; }
+      html.loading { overflow: hidden; }
+      #preloader { position: fixed; inset: 0; z-index: 10; overflow: hidden; background: #dea9cc; animation: pl-failsafe .3s 8s forwards; }
+      #preloader.landing { background: none; pointer-events: none; }
+      .pl-plate, .pl-art { position: absolute; left: 0; top: 0; width: 1000px; height: 640px; transform-origin: 0 0; }
+      .pl-plate { background: #dea9cc; visibility: hidden; }
+      .landing .pl-plate { visibility: visible; }
+      .pl-start { position: absolute; left: 50%; top: 50%; width: min(86vw, 620px); aspect-ratio: 1000 / 640; transform: translate(-50%, -50%); }
+      .pl-start svg, .pl-art svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible; }
+      .pl-letter { fill: #fff; animation: pl-rise .7s cubic-bezier(.2, .9, .25, 1) both; }
+      .pl-letter:nth-child(2) { animation-delay: .09s; }
+      .pl-letter:nth-child(3) { animation-delay: .18s; }
+      .pl-letter:nth-child(4) { animation-delay: .27s; }
+      .pl-line { fill: #43203a; transform: scaleX(var(--p, .08)); transition: transform .5s cubic-bezier(.3, .7, .3, 1); }
+      .pl-line.l { transform-origin: 412px 0; }
+      .pl-line.r { transform-origin: 580px 0; }
+      .pl-text { fill: #43203a; font-family: "Segoe UI", Roboto, "Helvetica Neue", sans-serif; animation: pl-fade .5s .55s both; }
+      @keyframes pl-rise { from { opacity: 0; transform: translateY(11%); } }
+      @keyframes pl-fade { from { opacity: 0; } }
+      @keyframes pl-failsafe { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) { .pl-letter, .pl-text { animation: none; } .pl-line { transition: none; } }
+    </style>
+    <script>document.documentElement.classList.add('loading')</script>
   </head>
   <body>
     <div id="root"></div>
+    <div id="preloader" aria-hidden="true">
+      <div class="pl-plate"></div>
+      <div class="pl-start">
+        <svg class="pl-letter" viewBox="0 0 1000 640"><path fill-rule="evenodd" d="M68 32H176V48C158 50 148 52 153 67L207 226L261 68C266 53 256 50 233 48V32H312V48C295 50 288 56 282 72L203 296H176L98 70C92 54 85 50 68 48Z" /></svg>
+        <svg class="pl-letter" viewBox="0 0 1000 640"><path fill-rule="evenodd" d="M339 33H446V49C426 51 420 56 420 72V255C420 271 426 276 445 278V294H338V278C358 276 366 271 366 255V72C366 56 359 51 339 49Z" /></svg>
+        <svg class="pl-letter" viewBox="0 0 1000 640"><path fill-rule="evenodd" d="M478 33H588V49C567 51 560 56 560 72V252C560 266 565 270 580 270H600C626 270 637 262 645 226H660L653 294H485V278C504 276 511 271 511 255V72C511 56 499 51 478 49Z" /></svg>
+        <svg class="pl-letter" viewBox="0 0 1000 640"><path fill-rule="evenodd" d="M795 32H822L907 252C914 270 920 275 938 279V296H828V279C848 277 853 270 848 256L838 216H757L744 252C739 268 746 275 768 278V294H687V278C703 275 710 268 717 250ZM798 106L765 194H831Z" /></svg>
+        <svg viewBox="0 0 1000 640">
+          <rect class="pl-line l" x="70" y="355" width="342" height="3" />
+          <rect class="pl-line r" x="580" y="357" width="352" height="3" />
+          <g class="pl-text">
+            <text x="432" y="366" font-size="28" textLength="126">since 2000</text>
+            <g font-size="76" font-style="italic">
+              <text x="165" y="492" textLength="670" lengthAdjust="spacingAndGlyphs">Da je Vila biti lako,</text>
+              <text x="168" y="597" textLength="610" lengthAdjust="spacingAndGlyphs">Vila bi bio svako!</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <noscript>
+      <style>#preloader { display: none; }</style>
+      <p>Vila Parfimerija, Sjenica. Sajt je u izradi. <a href="https://www.instagram.com/vila_komision_vila/">Instagram</a></p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
